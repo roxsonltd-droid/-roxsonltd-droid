@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background: #0A0A0A;
+  color: white;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Aurora blobs */
+.aurora-blob {
+  filter: blur(100px);
+  opacity: 0.15;
+  position: absolute;
+  border-radius: 50%;
+}
+
+@keyframes aurora-1 {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30%, 20%) scale(1.1); }
+  66% { transform: translate(-20%, 40%) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes aurora-2 {
+  0% { transform: translate(0, 0) scale(1.1); }
+  33% { transform: translate(-30%, -20%) scale(0.9); }
+  66% { transform: translate(20%, -40%) scale(1.2); }
+  100% { transform: translate(0, 0) scale(1.1); }
+}
+
+@keyframes aurora-3 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20%, -30%) scale(1.3); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-aurora {
+  animation: aurora-1 20s ease-in-out infinite;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Selection */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+}
